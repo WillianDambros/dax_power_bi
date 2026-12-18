@@ -1,0 +1,12 @@
+= Table.AddColumn(#"Linhas Filtradas", "vigencia", each
+    let
+        inicio = Date.From([Data.Início.do.Contrato]),
+        fim    = Date.From([Data.Fim.do.Contrato]),
+        hoje   = Date.From(DateTime.LocalNow())
+    in
+        if inicio is null or fim is null then "Sem data"
+        else if fim < inicio then "Inconsistente"
+        else if inicio > hoje then "A iniciar"
+        else if fim < hoje then "Encerrado"
+        else "Vigente"
+)
